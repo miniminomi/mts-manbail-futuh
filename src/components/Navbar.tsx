@@ -11,22 +11,18 @@ const PROFIL_LINKS = [
   {
     href: "/profil/sekolah",
     label: "Profil Sekolah",
-    desc: "Identitas NPSN, sambutan kepala madrasah, visi, dan misi.",
   },
   {
     href: "/profil/guru",
     label: "Profil Guru",
-    desc: "Direktori pendidik dan tenaga kependidikan madrasah.",
   },
   {
     href: "/profil/proses-pendidikan",
     label: "Proses Pendidikan",
-    desc: "Integrasi kurikulum Kemenag, Aswaja NU, dan pembiasaan harian.",
   },
   {
     href: "/profil/ekstrakurikuler-fasilitas",
     label: "Ekstrakurikuler & Fasilitas",
-    desc: "Pengembangan bakat siswa dan sarana prasarana belajar.",
   },
 ];
 
@@ -178,12 +174,12 @@ export function Navbar({
                   {profilOpen && (
                     <div
                       id="desktop-profil-dropdown"
-                      className="absolute left-0 top-[calc(100%+12px)] z-50 w-[560px] rounded-[var(--radius-panel)] border border-[var(--color-border-subtle)] bg-[var(--color-white)] p-4"
+                      className="search-popover-bounce absolute left-0 top-[calc(100%+12px)] z-50 w-[300px] rounded-[var(--radius-panel)] border border-[var(--color-border-subtle)] bg-[var(--color-white)] p-3"
                       style={{ boxShadow: "var(--elevation-dropdown)" }}
                     >
-                      <div className="mb-2 flex items-center justify-between px-2">
-                        <span className="font-mono-label text-[var(--color-nu-60)] uppercase">
-                          Sub-Menu Profil Madrasah
+                      <div className="mb-2 flex items-center justify-between gap-2 px-2">
+                        <span className="font-mono-label text-[11px] uppercase text-[var(--color-nu-60)]">
+                          Sub-Menu Profil
                         </span>
                         <Link
                           href="/profil"
@@ -193,24 +189,19 @@ export function Navbar({
                           Lihat Ringkasan
                         </Link>
                       </div>
-                      <div className="grid grid-cols-2 gap-2.5">
+                      <div className="flex flex-col gap-1.5">
                         {PROFIL_LINKS.map((item) => (
                           <Link
                             key={item.href}
                             href={item.href}
                             onClick={() => setProfilOpen(false)}
-                            className={`spring-hover block rounded-[var(--radius-card)] border p-3.5 ${
+                            className={`spring-hover flex min-h-[44px] items-center rounded-[var(--radius-card)] border px-3.5 py-2.5 font-display text-[15px] font-bold text-[var(--color-ink-90)] ${
                               pathname === item.href
-                                ? "border-[var(--color-nu-50)] bg-[var(--color-nu-10)]"
+                                ? "border-[var(--color-nu-50)] bg-[var(--color-nu-10)] text-[var(--color-nu-60)]"
                                 : "border-[var(--color-border-subtle)] bg-[var(--color-surface-alt)] hover:border-[var(--color-nu-50)] hover:bg-[var(--color-nu-10)]"
                             }`}
                           >
-                            <p className="font-display text-base font-bold text-[var(--color-ink-90)]">
-                              {item.label}
-                            </p>
-                            <p className="mt-1 text-xs leading-relaxed text-[var(--color-ink-60)]">
-                              {item.desc}
-                            </p>
+                            {item.label}
                           </Link>
                         ))}
                       </div>

@@ -206,18 +206,17 @@ export function TentangHeroInteractive() {
         aria-hidden="true"
         onClick={() => bumpShape(0, 45)}
         title="Klik untuk memutar geometri"
-        className="hero-shape-layer hero-shape-pentagon cursor-pointer opacity-90 hover:opacity-100"
-        style={
-          {
-            "--tx":
-              "calc(var(--hero-px, 0) * -20px + var(--hero-scroll, 0) * -52px)",
-            "--ty":
-              "calc(var(--hero-py, 0) * -14px + var(--hero-scroll, 0) * -28px)",
-            "--rot": `${spins[0] - 10}deg`,
-          } as React.CSSProperties
-        }
+        className="hero-shape-layer hero-shape-pentagon cursor-pointer opacity-90 will-change-transform hover:opacity-100"
+        style={{
+          transform:
+            "translate3d(calc(var(--hero-px, 0) * -26px + var(--hero-scroll, 0) * -96px), calc(var(--hero-py, 0) * -22px + var(--hero-scroll, 0) * -68px), 0) rotate(calc(-10deg + var(--hero-px, 0) * -8deg + var(--hero-scroll, 0) * -32deg)) scale(calc(1 + var(--hero-scroll, 0) * 0.1))",
+        }}
       >
-        <svg viewBox="0 0 220 220" className="h-full w-full">
+        <svg
+          viewBox="0 0 220 220"
+          className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110 active:scale-95"
+          style={{ transform: `rotate(${spins[0]}deg)` }}
+        >
           <polygon
             points="110,16 204,84 168,196 52,196 16,84"
             fill="var(--color-nu-50)"
@@ -231,18 +230,17 @@ export function TentangHeroInteractive() {
         aria-hidden="true"
         onClick={() => bumpShape(1, -60)}
         title="Klik untuk memutar kubah"
-        className="hero-shape-layer hero-shape-arch cursor-pointer opacity-95 hover:opacity-100"
-        style={
-          {
-            "--tx":
-              "calc(var(--hero-px, 0) * 22px + var(--hero-scroll, 0) * 52px)",
-            "--ty":
-              "calc(var(--hero-py, 0) * -16px + var(--hero-scroll, 0) * -24px)",
-            "--rot": `${spins[1]}deg`,
-          } as React.CSSProperties
-        }
+        className="hero-shape-layer hero-shape-arch cursor-pointer opacity-95 will-change-transform hover:opacity-100"
+        style={{
+          transform:
+            "translate3d(calc(var(--hero-px, 0) * 26px + var(--hero-scroll, 0) * 96px), calc(var(--hero-py, 0) * -20px + var(--hero-scroll, 0) * -72px), 0) rotate(calc(var(--hero-px, 0) * 8deg + var(--hero-scroll, 0) * 26deg)) scale(calc(1 + var(--hero-scroll, 0) * 0.08))",
+        }}
       >
-        <svg viewBox="0 0 240 240" className="h-full w-full">
+        <svg
+          viewBox="0 0 240 240"
+          className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110 active:scale-95"
+          style={{ transform: `rotate(${spins[1]}deg)` }}
+        >
           <path
             d="M32 224 V112 A88 88 0 0 1 208 112 V224 Z"
             fill="var(--color-sky-50)"
@@ -256,18 +254,17 @@ export function TentangHeroInteractive() {
         aria-hidden="true"
         onClick={() => bumpShape(2, 60)}
         title="Klik untuk memutar lingkaran"
-        className="hero-shape-layer hero-shape-circle cursor-pointer opacity-85 hover:opacity-100"
-        style={
-          {
-            "--tx":
-              "calc(var(--hero-px, 0) * -16px + var(--hero-scroll, 0) * -44px)",
-            "--ty":
-              "calc(var(--hero-py, 0) * 16px + var(--hero-scroll, 0) * 26px)",
-            "--rot": `${spins[2]}deg`,
-          } as React.CSSProperties
-        }
+        className="hero-shape-layer hero-shape-circle cursor-pointer opacity-85 will-change-transform hover:opacity-100"
+        style={{
+          transform:
+            "translate3d(calc(var(--hero-px, 0) * -20px + var(--hero-scroll, 0) * -76px), calc(var(--hero-py, 0) * 24px + var(--hero-scroll, 0) * 52px), 0) scale(calc(1 + var(--hero-scroll, 0) * 0.14))",
+        }}
       >
-        <svg viewBox="0 0 200 200" className="h-full w-full">
+        <svg
+          viewBox="0 0 200 200"
+          className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110 active:scale-95"
+          style={{ transform: `rotate(${spins[2]}deg)` }}
+        >
           <circle cx="100" cy="100" r="84" fill="var(--color-white)" />
           <circle
             cx="100"
@@ -285,18 +282,17 @@ export function TentangHeroInteractive() {
         aria-hidden="true"
         onClick={() => bumpShape(3, 72)}
         title="Klik untuk memutar bintang"
-        className="hero-shape-layer hero-shape-star cursor-pointer opacity-90 hover:opacity-100"
-        style={
-          {
-            "--tx":
-              "calc(var(--hero-px, 0) * 20px + var(--hero-scroll, 0) * 44px)",
-            "--ty":
-              "calc(var(--hero-py, 0) * 18px + var(--hero-scroll, 0) * 32px)",
-            "--rot": `${spins[3]}deg`,
-          } as React.CSSProperties
-        }
+        className="hero-shape-layer hero-shape-star cursor-pointer opacity-90 will-change-transform hover:opacity-100"
+        style={{
+          transform:
+            "translate3d(calc(var(--hero-px, 0) * 28px + var(--hero-scroll, 0) * 90px), calc(var(--hero-py, 0) * 24px + var(--hero-scroll, 0) * 58px), 0) rotate(calc(var(--hero-px, 0) * 18deg + var(--hero-scroll, 0) * 78deg)) scale(calc(1 + var(--hero-scroll, 0) * 0.12))",
+        }}
       >
-        <svg viewBox="0 0 200 200" className="h-full w-full">
+        <svg
+          viewBox="0 0 200 200"
+          className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110 active:scale-95"
+          style={{ transform: `rotate(${spins[3]}deg)` }}
+        >
           <polygon
             points="100,14 124,72 186,74 136,112 154,174 100,138 46,174 64,112 14,74 76,72"
             fill="var(--color-nu-60)"
@@ -306,13 +302,26 @@ export function TentangHeroInteractive() {
       </div>
 
       {/* Konten Utama Hero */}
-      <div className="hero-center-parallax pointer-events-none relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center">
-        <div className="pointer-events-auto">
+      <div
+        className="hero-center-parallax pointer-events-none relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center will-change-transform"
+        style={{
+          transform:
+            "translate3d(0, calc(var(--hero-scroll, 0) * 26px), 0) scale(calc(1 - var(--hero-scroll, 0) * 0.03))",
+          opacity: "calc(1 - var(--hero-scroll, 0) * 0.25)",
+        }}
+      >
+        <div
+          className="hero-shape-layer pointer-events-auto will-change-transform"
+          style={{
+            transform:
+              "translate3d(calc(var(--hero-px, 0) * 8px), calc(var(--hero-py, 0) * 6px), 0) rotate(calc(var(--hero-px, 0) * 5deg))",
+          }}
+        >
           <SantriMascot pose="wave" size={82} />
         </div>
 
         <span className="font-mono-label pointer-events-auto mt-4 inline-flex rounded-full border border-[var(--color-ink-90)]/20 bg-white/65 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--color-nu-60)] backdrop-blur-sm">
-          TENTANG MADRASAH * GERAKKAN POINTER KE TEKS
+          TENTANG MADRASAH
         </span>
 
         <h1

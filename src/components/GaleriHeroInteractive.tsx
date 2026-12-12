@@ -113,18 +113,17 @@ export function GaleriHeroInteractive({
         aria-hidden="true"
         onClick={() => bumpShape(0, 45)}
         title="Klik untuk memutar bingkai"
-        className="hero-shape-layer hero-shape-pentagon cursor-pointer opacity-25 hover:opacity-45"
-        style={
-          {
-            "--tx":
-              "calc(var(--hero-px, 0) * -18px + var(--hero-scroll, 0) * -48px)",
-            "--ty":
-              "calc(var(--hero-py, 0) * -14px + var(--hero-scroll, 0) * -28px)",
-            "--rot": `${spins[0] - 8}deg`,
-          } as React.CSSProperties
-        }
+        className="hero-shape-layer hero-shape-pentagon cursor-pointer opacity-25 will-change-transform hover:opacity-45"
+        style={{
+          transform:
+            "translate3d(calc(var(--hero-px, 0) * -22px + var(--hero-scroll, 0) * -72px), calc(var(--hero-py, 0) * -18px + var(--hero-scroll, 0) * -48px), 0) rotate(calc(-8deg + var(--hero-px, 0) * -6deg + var(--hero-scroll, 0) * -24deg)) scale(calc(1 + var(--hero-scroll, 0) * 0.08))",
+        }}
       >
-        <svg viewBox="0 0 220 220" className="h-full w-full">
+        <svg
+          viewBox="0 0 220 220"
+          className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110 active:scale-95"
+          style={{ transform: `rotate(${spins[0]}deg)` }}
+        >
           <rect
             x="24"
             y="24"
@@ -151,18 +150,17 @@ export function GaleriHeroInteractive({
         aria-hidden="true"
         onClick={() => bumpShape(1, -60)}
         title="Klik untuk memutar lensa"
-        className="hero-shape-layer hero-shape-arch cursor-pointer opacity-25 hover:opacity-45"
-        style={
-          {
-            "--tx":
-              "calc(var(--hero-px, 0) * 20px + var(--hero-scroll, 0) * 48px)",
-            "--ty":
-              "calc(var(--hero-py, 0) * -16px + var(--hero-scroll, 0) * -24px)",
-            "--rot": `${spins[1]}deg`,
-          } as React.CSSProperties
-        }
+        className="hero-shape-layer hero-shape-arch cursor-pointer opacity-25 will-change-transform hover:opacity-45"
+        style={{
+          transform:
+            "translate3d(calc(var(--hero-px, 0) * 24px + var(--hero-scroll, 0) * 72px), calc(var(--hero-py, 0) * -18px + var(--hero-scroll, 0) * -44px), 0) rotate(calc(var(--hero-px, 0) * 8deg + var(--hero-scroll, 0) * 24deg)) scale(calc(1 + var(--hero-scroll, 0) * 0.08))",
+        }}
       >
-        <svg viewBox="0 0 240 240" className="h-full w-full">
+        <svg
+          viewBox="0 0 240 240"
+          className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110 active:scale-95"
+          style={{ transform: `rotate(${spins[1]}deg)` }}
+        >
           <path
             d="M36 220 V116 A84 84 0 0 1 204 116 V220 Z"
             fill="var(--color-sky-50)"
@@ -177,18 +175,17 @@ export function GaleriHeroInteractive({
         aria-hidden="true"
         onClick={() => bumpShape(2, 72)}
         title="Klik untuk memutar bintang"
-        className="hero-shape-layer hero-shape-star cursor-pointer opacity-30 hover:opacity-50"
-        style={
-          {
-            "--tx":
-              "calc(var(--hero-px, 0) * 22px + var(--hero-scroll, 0) * 42px)",
-            "--ty":
-              "calc(var(--hero-py, 0) * 18px + var(--hero-scroll, 0) * 30px)",
-            "--rot": `${spins[2]}deg`,
-          } as React.CSSProperties
-        }
+        className="hero-shape-layer hero-shape-star cursor-pointer opacity-30 will-change-transform hover:opacity-50"
+        style={{
+          transform:
+            "translate3d(calc(var(--hero-px, 0) * 26px + var(--hero-scroll, 0) * 76px), calc(var(--hero-py, 0) * 20px + var(--hero-scroll, 0) * 48px), 0) rotate(calc(var(--hero-px, 0) * 14deg + var(--hero-scroll, 0) * 54deg)) scale(calc(1 + var(--hero-scroll, 0) * 0.1))",
+        }}
       >
-        <svg viewBox="0 0 200 200" className="h-full w-full">
+        <svg
+          viewBox="0 0 200 200"
+          className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110 active:scale-95"
+          style={{ transform: `rotate(${spins[2]}deg)` }}
+        >
           <polygon
             points="100,14 123,72 186,74 136,112 154,174 100,138 46,174 64,112 14,74 77,72"
             fill="var(--color-gold-50)"
