@@ -64,11 +64,13 @@ export default function ProfilSekolahPage() {
               <div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-12">
                 <div className="sm:col-span-4">
                   <PlaceholderPhoto
-                    alt="Foto sementara Kepala MTs. Manbail Futuh"
+                    src="/images/kepala-madrasah.png"
+                    alt={`Foto Kepala MTs. Manbail Futuh ${SCHOOL_IDENTITY.headmaster}`}
                     aspect="portrait"
                     tone="nu"
-                    label="Foto Kepala Madrasah (Sementara)"
-                    className="rounded-[var(--radius-card)]"
+                    objectPosition="top"
+                    priority
+                    className="rounded-[var(--radius-card)] border border-[var(--color-nu-50)]/20"
                   />
                 </div>
                 <div className="sm:col-span-8">

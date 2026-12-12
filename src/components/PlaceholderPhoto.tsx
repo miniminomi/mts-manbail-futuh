@@ -10,6 +10,7 @@ interface PlaceholderPhotoProps {
   tone?: "nu" | "gold" | "sky" | "dark";
   variant?: number;
   priority?: boolean;
+  objectPosition?: "center" | "top";
   className?: string;
 }
 
@@ -67,12 +68,15 @@ export function PlaceholderPhoto({
   tone = "nu",
   variant,
   priority = false,
+  objectPosition = "center",
   className = "",
 }: PlaceholderPhotoProps) {
   const dim = ASPECT_MAP[aspect];
   const pal = TONE_PALETTE[tone];
   const shapeIndex =
     typeof variant === "number" ? Math.abs(variant) % 4 : hashText(alt) % 4;
+  const imgPositionClass =
+    objectPosition === "top" ? "object-cover object-top" : "object-cover";
 
   return (
     <div
@@ -87,7 +91,7 @@ export function PlaceholderPhoto({
           height={dim.h}
           priority={priority}
           fetchPriority={priority ? "high" : undefined}
-          className="h-full w-full object-cover"
+          className={`h-full w-full ${imgPositionClass}`}
         />
       ) : (
         <>
