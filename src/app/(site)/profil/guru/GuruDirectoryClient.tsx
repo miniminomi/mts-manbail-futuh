@@ -118,6 +118,7 @@ export function GuruDirectoryClient({ items }: { items: GuruProfile[] }) {
                         aspect="portrait"
                         tone={teacher.group === "Pimpinan" ? "nu" : "sky"}
                         variant={idx}
+                        objectPosition="top"
                         label="Foto Profil (Sementara)"
                       />
                     </div>
