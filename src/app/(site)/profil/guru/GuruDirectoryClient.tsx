@@ -107,6 +107,7 @@ export function GuruDirectoryClient({ items }: { items: GuruProfile[] }) {
               <ScrollReveal
                 key={teacher._id}
                 delayMs={(idx % 4) * 70}
+                immediate={idx < 4}
                 className="flex"
               >
                 <article className="spring-hover group flex w-full flex-col overflow-hidden rounded-[var(--radius-panel)] border border-[var(--color-border-subtle)] bg-white hover:border-[var(--color-nu-50)]">
