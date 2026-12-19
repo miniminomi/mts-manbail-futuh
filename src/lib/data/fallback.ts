@@ -243,7 +243,7 @@ export const FALLBACK_GURU: GuruProfile[] = [
     _id: "guru-8",
     name: "[Nama Tenaga Kependidikan - Isi via CMS]",
     role: "Staf Tata Usaha & Operator",
-    subject: "Administrasi & SiMadDu",
+    subject: "Administrasi Madrasah",
     group: "Umum & Tendik",
     order: 8,
     isPlaceholder: true,
@@ -594,7 +594,7 @@ export const TENTANG_FAQ: FaqItem[] = [
   {
     question: "Bagaimana wali murid memantau kegiatan mingguan anak di sekolah?",
     answer:
-      "Wali murid dapat membaca laporan kegiatan terbaru setiap pekan di halaman Rubrik, melihat dokumentasi di halaman Galeri, serta mengakses layanan internal sekolah melalui tombol SiMadDu (/login).",
+      "Wali murid dapat membaca laporan kegiatan terbaru setiap pekan di halaman Rubrik serta melihat dokumentasi kegiatan siswa di halaman Galeri.",
   },
   {
     question: "Bagaimana cara mendaftar atau bertanya soal biaya masuk?",

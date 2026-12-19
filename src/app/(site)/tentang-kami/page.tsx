@@ -85,7 +85,7 @@ export default function TentangKamiPage() {
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--color-ink-60)]">
                   Informasi perkembangan kegiatan mingguan dipublikasikan lewat
-                  Rubrik, Galeri, serta layanan portal akademik SiMadDu.
+                  Rubrik dan Galeri resmi madrasah.
                 </p>
               </div>
             </ScrollReveal>

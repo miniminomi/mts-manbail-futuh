@@ -171,12 +171,6 @@ export function Footer() {
                       Pendaftaran PPDB
                     </Link>
                     <Link
-                      href="/login"
-                      className="inline-flex min-h-[32px] items-center font-medium text-[var(--color-ink-90)] hover:text-[var(--color-nu-50)] hover:underline"
-                    >
-                      Portal SiMadDu (/login)
-                    </Link>
-                    <Link
                       href="/studio"
                       className="inline-flex min-h-[32px] items-center font-medium text-[var(--color-ink-90)] hover:text-[var(--color-nu-50)] hover:underline"
                     >
@@ -244,14 +238,6 @@ export function Footer() {
                     className="inline-flex min-h-[44px] items-center rounded-full bg-[var(--color-gold-50)] px-5 py-2 font-bold text-[var(--color-ink-90)] hover:bg-[var(--color-gold-20)]"
                   >
                     Pendaftaran PPDB
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/login"
-                    className="inline-flex min-h-[44px] items-center text-[var(--color-nu-20)] hover:text-white hover:underline"
-                  >
-                    Portal SiMadDu (/login)
                   </Link>
                 </li>
                 <li>

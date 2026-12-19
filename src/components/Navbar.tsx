@@ -260,12 +260,6 @@ export function Navbar({
               <SearchIcon className="h-4 w-4" />
             </button>
             <Link
-              href="/login"
-              className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--color-border-control)] px-4 py-2 text-sm font-semibold text-[var(--color-ink-90)] hover:bg-[var(--color-nu-10)]"
-            >
-              SiMadDu
-            </Link>
-            <Link
               href="/ppdb"
               className="spring-hover inline-flex min-h-[44px] items-center rounded-full bg-[var(--color-nu-50)] px-5 py-2 text-sm font-bold text-white hover:bg-[var(--color-nu-60)]"
             >
@@ -403,18 +397,12 @@ export function Navbar({
             </Link>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="mt-6 grid grid-cols-1 gap-3">
             <Link
               href="/ppdb"
               className="flex min-h-[48px] items-center justify-center rounded-full bg-[var(--color-nu-50)] px-6 py-3 text-base font-bold text-white"
             >
               Daftar PPDB
-            </Link>
-            <Link
-              href="/login"
-              className="flex min-h-[48px] items-center justify-center rounded-full border border-[var(--color-border-control)] bg-white px-6 py-3 text-base font-bold text-[var(--color-ink-90)]"
-            >
-              Login SiMadDu (/login)
             </Link>
           </div>
         </div>
