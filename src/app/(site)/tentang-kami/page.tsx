@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AlumniSection } from "@/components/AlumniSection";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { TentangHeroInteractive } from "@/components/TentangHeroInteractive";
@@ -113,6 +114,9 @@ export default function TentangKamiPage() {
         </div>
       </section>
 
+      {/* Bagian Khusus Alumni */}
+      <AlumniSection />
+
       {/* Lokasi & Kontak Resmi */}
       <section id="kontak" className="bg-white px-4 py-12 sm:px-8 sm:py-20">
         <div className="mx-auto max-w-[1360px] rounded-[var(--radius-panel)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-alt)] p-6 sm:p-12">
@@ -122,7 +126,7 @@ export default function TentangKamiPage() {
                 LOKASI & KONTAK RESMI
               </span>
               <h2 className="font-display mt-2 text-3xl font-extrabold text-[var(--color-ink-90)]">
-                Kunjungi Kampus MTs. Manbail Futuh
+                Kunjungi Sekolah MTs. Manbail Futuh
               </h2>
               <p className="mt-3 text-base leading-relaxed text-[var(--color-ink-60)]">
                 {SCHOOL_IDENTITY.address}

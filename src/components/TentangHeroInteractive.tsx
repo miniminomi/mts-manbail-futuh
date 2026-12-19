@@ -373,7 +373,7 @@ export function TentangHeroInteractive() {
 
         <p className="pointer-events-auto mt-5 max-w-2xl text-lg leading-relaxed text-[var(--color-ink-90)]/90">
           Mengenal sejarah perjalanan, nilai Ahlussunnah wal Jama&apos;ah
-          An-Nahdliyah, serta lokasi kampus MTs. Manbail Futuh di{" "}
+          An-Nahdliyah, serta lokasi sekolah MTs. Manbail Futuh di{" "}
           <span className="font-script tentang-lead-script inline-block px-1 text-[1.65rem] leading-none text-[var(--color-nu-60)] underline decoration-[var(--color-nu-50)]/40 decoration-2 underline-offset-4">
             Beji, Jenu, Tuban
           </span>

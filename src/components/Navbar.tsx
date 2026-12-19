@@ -26,6 +26,17 @@ const PROFIL_LINKS = [
   },
 ];
 
+const TENTANG_LINKS = [
+  {
+    href: "/tentang-kami",
+    label: "Profil & Sejarah",
+  },
+  {
+    href: "/tentang-kami#alumni",
+    label: "Alumni",
+  },
+];
+
 export function Navbar({
   searchEntries,
 }: {
@@ -33,10 +44,13 @@ export function Navbar({
 }) {
   const pathname = usePathname();
   const [profilOpenPath, setProfilOpenPath] = useState<string | null>(null);
+  const [tentangOpenPath, setTentangOpenPath] = useState<string | null>(null);
   const [mobileOpenPath, setMobileOpenPath] = useState<string | null>(null);
   const [mobileProfilOpen, setMobileProfilOpen] = useState(true);
+  const [mobileTentangOpen, setMobileTentangOpen] = useState(true);
   const [searchOpen, setSearchOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const tentangDropdownRef = useRef<HTMLDivElement>(null);
   const searchPanelRef = useRef<HTMLDivElement>(null);
   const searchBtnRef = useRef<HTMLButtonElement>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
@@ -53,6 +67,7 @@ export function Navbar({
   const openSearchOnHover = () => {
     clearHoverCloseTimer();
     setProfilOpenPath(null);
+    setTentangOpenPath(null);
     if (!searchOpen) {
       hoverOpenedAtRef.current = Date.now();
       setSearchOpen(true);
@@ -75,11 +90,17 @@ export function Navbar({
   }, []);
 
   const profilOpen = profilOpenPath === pathname;
+  const tentangOpen = tentangOpenPath === pathname;
   const mobileOpen = mobileOpenPath === pathname;
   const setProfilOpen = (next: boolean | ((prev: boolean) => boolean)) => {
     const current = profilOpenPath === pathname;
     const resolved = typeof next === "function" ? next(current) : next;
     setProfilOpenPath(resolved ? pathname : null);
+  };
+  const setTentangOpen = (next: boolean | ((prev: boolean) => boolean)) => {
+    const current = tentangOpenPath === pathname;
+    const resolved = typeof next === "function" ? next(current) : next;
+    setTentangOpenPath(resolved ? pathname : null);
   };
   const setMobileOpen = (next: boolean) => {
     setMobileOpenPath(next ? pathname : null);
@@ -92,6 +113,12 @@ export function Navbar({
         setProfilOpenPath(null);
       }
       if (
+        tentangDropdownRef.current &&
+        !tentangDropdownRef.current.contains(target)
+      ) {
+        setTentangOpenPath(null);
+      }
+      if (
         searchPanelRef.current &&
         !searchPanelRef.current.contains(target) &&
         !searchBtnRef.current?.contains(target)
@@ -102,6 +129,7 @@ export function Navbar({
     const handleEsc = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setProfilOpenPath(null);
+        setTentangOpenPath(null);
         if (searchOpen) {
           setSearchOpen(false);
           searchBtnRef.current?.focus();
@@ -159,6 +187,7 @@ export function Navbar({
                     aria-controls="desktop-profil-dropdown"
                     onClick={() => {
                       setSearchOpen(false);
+                      setTentangOpenPath(null);
                       setProfilOpen((v) => !v);
                     }}
                     className={`${navLinkClass(isProfilActive)} gap-1.5`}
@@ -226,13 +255,53 @@ export function Navbar({
                   Galeri
                 </Link>
               </li>
-              <li>
-                <Link
-                  href="/tentang-kami"
-                  className={navLinkClass(pathname.startsWith("/tentang-kami"))}
-                >
-                  Tentang Kami
-                </Link>
+              <li className="relative">
+                <div ref={tentangDropdownRef}>
+                  <button
+                    type="button"
+                    aria-expanded={tentangOpen}
+                    aria-controls="desktop-tentang-dropdown"
+                    onClick={() => {
+                      setSearchOpen(false);
+                      setProfilOpenPath(null);
+                      setTentangOpen((v) => !v);
+                    }}
+                    className={`${navLinkClass(pathname.startsWith("/tentang-kami"))} gap-1.5`}
+                  >
+                    <span>Tentang Kami</span>
+                    <ChevronDownIcon
+                      className={`h-3 w-3 transition-transform duration-200 ${
+                        tentangOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+
+                  {tentangOpen && (
+                    <div
+                      id="desktop-tentang-dropdown"
+                      className="search-popover-bounce absolute left-0 top-[calc(100%+12px)] z-50 w-[230px] rounded-[var(--radius-panel)] border border-[var(--color-border-subtle)] bg-[var(--color-white)] p-3"
+                      style={{ boxShadow: "var(--elevation-dropdown)" }}
+                    >
+                      <div className="mb-2 px-2">
+                        <span className="font-mono-label text-[11px] uppercase text-[var(--color-nu-60)]">
+                          Tentang Kami
+                        </span>
+                      </div>
+                      <div className="flex flex-col gap-1.5">
+                        {TENTANG_LINKS.map((item) => (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            onClick={() => setTentangOpen(false)}
+                            className="spring-hover flex min-h-[44px] items-center rounded-[var(--radius-card)] border border-[var(--color-border-subtle)] bg-[var(--color-surface-alt)] px-3.5 py-2.5 font-display text-[15px] font-bold text-[var(--color-ink-90)] hover:border-[var(--color-nu-50)] hover:bg-[var(--color-nu-10)]"
+                          >
+                            {item.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
               </li>
             </ul>
           </div>
@@ -252,6 +321,7 @@ export function Navbar({
                   return;
                 }
                 setProfilOpen(false);
+                setTentangOpenPath(null);
                 setSearchOpen((v) => !v);
               }}
               aria-label="Cari berita atau profil"
@@ -389,12 +459,36 @@ export function Navbar({
             >
               Galeri
             </Link>
-            <Link
-              href="/tentang-kami"
-              className="flex min-h-[48px] items-center rounded-[var(--radius-card)] bg-white px-4 py-3 font-display text-lg font-bold text-[var(--color-ink-90)]"
-            >
-              Tentang Kami
-            </Link>
+            <div className="rounded-[var(--radius-card)] bg-white p-2">
+              <button
+                type="button"
+                aria-expanded={mobileTentangOpen}
+                onClick={() => setMobileTentangOpen((v) => !v)}
+                className="flex min-h-[48px] w-full items-center justify-between rounded-[var(--radius-control)] px-3 py-2 font-display text-lg font-bold text-[var(--color-ink-90)]"
+              >
+                <span>Tentang Kami</span>
+                <ChevronDownIcon
+                  className={`h-3.5 w-3.5 transition-transform ${
+                    mobileTentangOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+              {mobileTentangOpen && (
+                <ul className="mt-1 flex flex-col gap-1 pl-2">
+                  {TENTANG_LINKS.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="flex min-h-[44px] items-center rounded-[var(--radius-control)] px-3 py-2 text-base font-semibold text-[var(--color-nu-60)] hover:bg-[var(--color-nu-10)]"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-3">

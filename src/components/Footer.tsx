@@ -14,6 +14,7 @@ const NAV_LINKS = [
   { label: "Galeri", href: "/galeri" },
   { label: "Profil Guru", href: "/profil/guru" },
   { label: "Tentang Kami", href: "/tentang-kami" },
+  { label: "Alumni", href: "/tentang-kami#alumni" },
   { label: "Proses Pendidikan", href: "/profil/proses-pendidikan" },
   { label: "Ekskul & Fasilitas", href: "/profil/ekstrakurikuler-fasilitas" },
 ];
@@ -139,7 +140,7 @@ export function Footer() {
 
                 {/* Expanded Columns (staggered fade-in) */}
                 <div className="footer-curtain-links grid grid-cols-12 gap-6 pt-3">
-                  <div className="col-span-4 pr-4">
+                  <div className="col-span-3 pr-2">
                     <p className="text-sm font-semibold leading-relaxed text-[var(--color-nu-60)]">
                       {SCHOOL_IDENTITY.motto}.
                     </p>
@@ -148,8 +149,8 @@ export function Footer() {
                     </p>
                   </div>
 
-                  <nav aria-label="Navigasi Footer" className="col-span-5">
-                    <ul className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
+                  <nav aria-label="Navigasi Footer" className="col-span-6">
+                    <ul className="grid grid-cols-3 gap-x-4 gap-y-1 text-sm">
                       {NAV_LINKS.map((item) => (
                         <li key={item.href}>
                           <Link

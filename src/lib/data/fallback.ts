@@ -305,7 +305,7 @@ export const FALLBACK_PPDB: PpdbSettings = {
     {
       question: "Di mana lokasi pendaftaran langsung MTs. Manbail Futuh?",
       answer:
-        "Pendaftaran langsung dilayani di Kampus MTs. Manbail Futuh, Jl. Masjid Besar Baiturrahman, Desa Beji, Kec. Jenu, Kab. Tuban pada jam kerja madrasah.",
+        "Pendaftaran langsung dilayani di Sekolah MTs. Manbail Futuh, Jl. Masjid Besar Baiturrahman, Desa Beji, Kec. Jenu, Kab. Tuban pada jam kerja madrasah.",
     },
     {
       question: "Apakah siswa dari luar Desa Beji atau yang bermukim di pondok pesantren bisa mendaftar?",
